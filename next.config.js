@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Use Webpack instead of Turbopack for pdf-parse compatibility
+  turbopack: {},
+  
   serverExternalPackages: ['pdf-parse'],
   
   webpack: (config, { isServer }) => {
@@ -12,12 +15,7 @@ const nextConfig = {
     return config;
   },
 
-  // Disable ESLint during builds (optional, speeds up deployment)
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-
-  // Disable TypeScript errors during builds (optional)
+  // Disable TypeScript errors during builds
   typescript: {
     ignoreBuildErrors: true,
   },
